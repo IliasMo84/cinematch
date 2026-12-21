@@ -6,34 +6,170 @@
   <title>CineMatch — Recommandations & Films</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body { background-color: #0b1120; color: #f8fafc; }
-    .navbar { background-color: #111827; border-bottom: 1px solid #1f2937; }
-    .panel, .film-card {
-      background-color: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    :root {
+      --ink: #0b0d12;
+      --surface: #12151c;
+      --surface-raised: #171b24;
+      --line: rgba(255, 255, 255, 0.08);
+      --muted: #969dab;
+      --text: #f4f5f7;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.12);
     }
-    .film-card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.055), transparent 28rem),
+        var(--ink);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      background: rgba(11, 13, 18, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .navbar-brand {
+      letter-spacing: -0.02em;
+      color: var(--text) !important;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-right: 0.55rem;
+      place-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+
+    .panel, .film-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .film-card {
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .film-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.28);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+    }
+
     .film-poster {
       width: 100%;
       aspect-ratio: 2 / 3;
       max-height: 360px;
       object-fit: cover;
       object-position: top center;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      background-color: #0b1120;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+      background: #0d1016;
     }
-    .rating-badge { background-color: #f59e0b; color: #0b1120; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
-    .genre-badge { background-color: #1f2937; color: #38bdf8; font-size: 0.78rem; }
+
+    .rating-badge {
+      background: var(--accent-soft);
+      color: #ecd88a;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      font-weight: 700;
+      padding: 0.38rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .genre-badge {
+      background: #20242d;
+      color: #c7cbd3;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
     .user-rating-chip {
-      background-color: #0b1120; border: 1px solid #1f2937; color: #e2e8f0;
-      font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px;
+      background: #0d1016;
+      border: 1px solid var(--line);
+      color: #cfd3da;
+      font-size: 0.75rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 6px;
     }
-    .rec-badge { background-color: #10b981; color: #052e16; font-size: 0.74rem; font-weight: 700; }
-    .form-control, .form-select { background-color: #0b1120; border-color: #374151; color: #f8fafc; }
-    .form-control:focus, .form-select:focus { background-color: #0b1120; color: #f8fafc; border-color: #38bdf8; box-shadow: none; }
+
+    .rec-badge {
+      background: var(--accent-soft);
+      color: #ecd88a;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .form-control, .form-select {
+      background-color: #0d1016;
+      border-color: #2a2f38;
+      color: var(--text);
+      min-height: 42px;
+    }
+
+    .form-control::placeholder { color: #717785; }
+    .form-control:focus, .form-select:focus {
+      background-color: #0d1016;
+      color: var(--text);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 0 0 0.16rem rgba(212, 175, 55, 0.10);
+    }
+
+    .form-label { color: #aab0bb; }
+    .text-secondary { color: var(--muted) !important; }
+
+    .btn {
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-warning {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #15120a;
+    }
+
+    .btn-warning:hover, .btn-warning:focus {
+      background: #e0c45e;
+      border-color: #e0c45e;
+      color: #15120a;
+    }
+
+    .btn-outline-light {
+      border-color: #343943;
+      color: #cfd3da;
+    }
+
+    .btn-outline-light:hover {
+      background: #20242d;
+      border-color: #454b57;
+      color: #fff;
+    }
+
+    .badge.bg-secondary {
+      background: #252a33 !important;
+      color: #bfc4ce !important;
+    }
+
+    .modal-content {
+      background: var(--surface-raised) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 14px;
+    }
+
+    .modal-header, .modal-footer { border-color: var(--line) !important; }
+    .modal-title { letter-spacing: -0.01em; }
   </style>
 </head>
 <body>
@@ -41,7 +177,7 @@
 <nav class="navbar navbar-dark mb-4 py-3">
   <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
-      <span class="navbar-brand fw-bold fs-4 me-2">🎞️ CineMatch</span>
+      <span class="navbar-brand fw-bold fs-4 me-2"><span class="brand-mark">CM</span>CineMatch</span>
       <span id="roleBadge" class="badge bg-secondary">Visiteur</span>
     </div>
     <div id="authNav" class="d-flex align-items-center gap-2"></div>
@@ -52,7 +188,7 @@
   <div id="adminSection" class="panel p-4 mb-4 d-none">
     <div class="d-flex justify-content-between align-items-center">
       <div>
-        <h5 class="fw-bold text-warning mb-0">🛠️ Espace Admin — CineMatchDB.films</h5>
+        <h5 class="fw-bold text-warning mb-0">Espace administrateur</h5>
         <small class="text-secondary">Ajouter, modifier ou supprimer des films et leurs franchises</small>
       </div>
       <button id="openCreateModalBtn" class="btn btn-success btn-sm fw-bold">+ Ajouter un film</button>
@@ -60,7 +196,7 @@
   </div>
 
   <div id="recommendationsSection" class="panel p-4 mb-4 d-none">
-    <h5 class="fw-bold text-success mb-1">✨ Suites & Recommandations pour vous</h5>
+    <h5 class="fw-bold mb-1">Suites et recommandations</h5>
     <p class="small text-secondary mb-3">Calculé à partir de vos favoris (franchises, suites, films liés, réalisateurs et genres)</p>
     <div class="row g-3" id="recommendationsGrid"></div>
   </div>
@@ -95,14 +231,14 @@
           <option value="desc">Note : Décroissante</option>
           <option value="asc">Note : Croissante</option>
         </select>
-        <button id="resetBtn" class="btn btn-outline-light">Reset</button>
+        <button id="resetBtn" class="btn btn-outline-light">Réinitialiser</button>
       </div>
     </div>
   </div>
 
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="mb-0" id="resultsCount">Chargement...</h5>
-    <button id="toggleFavFilterBtn" class="btn btn-sm btn-outline-danger d-none">❤️ Mes favoris</button>
+    <button id="toggleFavFilterBtn" class="btn btn-sm btn-outline-light d-none">Mes favoris</button>
   </div>
 
   <div class="row g-4" id="filmsGrid"></div>
@@ -131,7 +267,7 @@
           <input type="password" id="authPassword" class="form-control">
         </div>
         <div id="authError" class="text-danger small d-none mb-2"></div>
-        <div class="small text-secondary">Admin par défaut : <code>admin@cinematch.local</code> / <code>admin123</code></div>
+        <!-- <div class="small text-secondary">Admin par défaut : <code>admin@cinematch.local</code> / <code>admin123</code></div> -->
       </div>
       <div class="modal-footer border-secondary justify-content-between">
         <button type="button" class="btn btn-link text-info p-0" id="switchAuthModeBtn">Créer un compte</button>
@@ -153,11 +289,11 @@
         <input type="hidden" id="rateFilmId">
         <label class="form-label">Votre note (1 à 5)</label>
         <select id="rateScore" class="form-select">
-          <option value="5">★★★★★ (5)</option>
-          <option value="4">★★★★☆ (4)</option>
-          <option value="3">★★★☆☆ (3)</option>
-          <option value="2">★★☆☆☆ (2)</option>
-          <option value="1">★☆☆☆☆ (1)</option>
+          <option value="5">5 / 5 — Excellent</option>
+          <option value="4">4 / 5 — Très bien</option>
+          <option value="3">3 / 5 — Moyen</option>
+          <option value="2">2 / 5 — Faible</option>
+          <option value="1">1 / 5 — Très faible</option>
         </select>
       </div>
       <div class="modal-footer border-secondary">
@@ -223,7 +359,7 @@
     if (currentUser) {
       const isAdmin = currentUser.role === 'admin';
       badge.className = isAdmin ? 'badge bg-warning text-dark' : 'badge bg-info text-dark';
-      badge.textContent = isAdmin ? `Admin : ${currentUser.name}` : `👤 ${currentUser.name}`;
+      badge.textContent = isAdmin ? `Admin : ${currentUser.name}` : currentUser.name;
       adminSection.classList.toggle('d-none', !isAdmin);
       favBtn.classList.remove('d-none');
       authNav.innerHTML = `<button class="btn btn-sm btn-outline-light" onclick="logout()">Déconnexion</button>`;
@@ -334,11 +470,11 @@
       const fb = `https://placehold.co/400x600/111827/38bdf8?text=${encodeURIComponent(film.title)}`;
       const safeTitle = film.title.replace(/'/g, "\\'");
       const isFav = currentUser && currentUser.favorites.includes(film._id);
-      const ratingsHtml = (film.ratings_list || []).map(r => `<span class="user-rating-chip">👤 <strong>${r.user}</strong>: ★${r.score}</span>`).join('');
+      const ratingsHtml = (film.ratings_list || []).map(r => `<span class="user-rating-chip"><strong>${r.user}</strong> : ${r.score}/5</span>`).join('');
       const adminHtml = isAdmin ? `
         <div class="d-flex gap-2 mt-2">
-          <button class="btn btn-outline-info btn-sm w-50" onclick="openEditModal('${film._id}')">✏️ Modifier</button>
-          <button class="btn btn-outline-danger btn-sm w-50" onclick="deleteFilm('${film._id}', '${safeTitle}')">🗑️ Supprimer</button>
+          <button class="btn btn-outline-light btn-sm w-50" onclick="openEditModal('${film._id}')">Modifier</button>
+          <button class="btn btn-outline-danger btn-sm w-50" onclick="deleteFilm('${film._id}', '${safeTitle}')">Supprimer</button>
         </div>` : '';
 
       return `
@@ -348,7 +484,7 @@
               <img src="${film.poster || fb}" alt="${film.title}" class="film-poster" onerror="this.onerror=null;this.src='${fb}';">
               <div class="d-flex justify-content-between align-items-start mb-2">
                 <span class="badge bg-secondary">#${i + 1}</span>
-                <span class="rating-badge">★ ${Number(film.average_rating).toFixed(2)} / 5 <small>(${film.rating_count})</small></span>
+                <span class="rating-badge">${Number(film.average_rating).toFixed(1)} / 5 <small>(${film.rating_count})</small></span>
               </div>
               <h5 class="fw-bold mb-1">${film.title} <span class="text-secondary fw-normal">(${film.release_year})</span></h5>
               <p class="small text-secondary mb-2">Réalisateur : <strong class="text-light">${film.director}</strong></p>
@@ -358,8 +494,8 @@
             </div>
             <div>
               <div class="d-flex gap-2">
-                <button class="btn btn-outline-warning btn-sm flex-grow-1" onclick="openRateModal('${film._id}', '${safeTitle}')">★ Noter</button>
-                <button class="btn btn-sm ${isFav ? 'btn-danger' : 'btn-outline-danger'}" onclick="toggleFavorite('${film._id}')">${isFav ? '❤️' : '🤍'}</button>
+                <button class="btn btn-outline-warning btn-sm flex-grow-1" onclick="openRateModal('${film._id}', '${safeTitle}')">Noter</button>
+                <button class="btn btn-sm ${isFav ? 'btn-warning' : 'btn-outline-light'}" onclick="toggleFavorite('${film._id}')">${isFav ? 'Favori' : 'Ajouter'}</button>
               </div>
               ${adminHtml}
             </div>
@@ -481,8 +617,8 @@
   document.getElementById('toggleFavFilterBtn').addEventListener('click', () => {
     showFavoritesOnly = !showFavoritesOnly;
     const btn = document.getElementById('toggleFavFilterBtn');
-    btn.className = showFavoritesOnly ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline-danger';
-    btn.textContent = showFavoritesOnly ? '❤️ Tous les films' : '❤️ Mes favoris';
+    btn.className = showFavoritesOnly ? 'btn btn-sm btn-warning' : 'btn btn-sm btn-outline-light';
+    btn.textContent = showFavoritesOnly ? 'Tous les films' : 'Mes favoris';
     renderFilms(currentFilms);
   });
 
